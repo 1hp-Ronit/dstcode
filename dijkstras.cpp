@@ -22,33 +22,17 @@ int minDistance(int dist[], bool visited[]) {
 
 // Dijkstra's Algorithm
 void dijkstra(int graph[V][V], int source) {
-
     int dist[V] = {INF};
     bool visited[V] = {false};
-
-    // // Initialize
-    // for (int i = 0; i < V; i++) {
-    //     dist[i] = INF;
-    //     visited[i] = false;
-    // }
-
     dist[source] = 0;
-
-    // Repeat V-1 times
     for (int count = 0; count < V - 1; count++) {
-
         int u = minDistance(dist, visited);
-
         visited[u] = true;
-
-        // Update distances of adjacent vertices
         for (int v = 0; v < V; v++) {
-
             if (!visited[v] &&
                 graph[u][v] != 0 &&
                 dist[u] != INF &&
                 dist[u] + graph[u][v] < dist[v]) {
-
                 dist[v] = dist[u] + graph[u][v];
             }
         }
